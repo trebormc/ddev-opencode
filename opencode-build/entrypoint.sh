@@ -232,6 +232,11 @@ env | grep -E '^(DDEV_|IS_DDEV_PROJECT|HOME=|PATH=|LANG|TZ=|PLAYWRIGHT_)' \
 sudo chmod 644 /etc/ddev-env
 sudo /usr/sbin/sshd 2>/dev/null || true
 
+# ai-delegate (shipped by ddev-agents-sync into the data volume) on the PATH,
+# so the orchestrator can hand tasks to another harness. The link may dangle
+# until the first sync finishes; it resolves as soon as the file exists.
+sudo ln -sf /agents-data/bin/ai-delegate /usr/local/bin/ai-delegate 2>/dev/null || true
+
 # --- 3. OpenCode plugins: warm the plugin cache (background) ---
 # OpenCode 2 installs the packages listed in the `plugin` array of the merged
 # opencode.json itself (npm install into ~/.cache/opencode/npm/, persisted in

@@ -19,3 +19,14 @@ Host beads
     StrictHostKeyChecking no
     UserKnownHostsFile /dev/null
     RequestTTY no
+
+# Cross-harness delegation (ai-delegate from ddev-agents-sync). Reachable only
+# when that add-on is installed; ai-delegate checks before using it.
+Host claude-code
+    HostName claude-code
+    User claude
+    IdentityFile ~/.ssh/ddev_agent_key
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
+    RequestTTY no
