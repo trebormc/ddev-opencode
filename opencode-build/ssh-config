@@ -30,3 +30,12 @@ Host claude-code
     UserKnownHostsFile /dev/null
     LogLevel ERROR
     RequestTTY no
+
+Host codex
+    HostName codex
+    User codex
+    IdentityFile ~/.ssh/ddev_agent_key
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
+    RequestTTY no
